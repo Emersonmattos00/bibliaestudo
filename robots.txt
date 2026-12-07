@@ -13,3 +13,6 @@ Disallow: /assets/icons/
 
 # Indica a localização do Sitemap
 Sitemap: https://bibliaestudo.vercel.app/sitemap.xml
+
+# Arquivos legados movidos para _legado/ (nao sao usados pelo site)
+Disallow: /_legado/

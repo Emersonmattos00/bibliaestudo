@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="google-adsense-account" content="ca-pub-7190208592008203">
     <title>Bíblia Digital | Flipbook com Dados Externos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="jquery-ui.css">
 
@@ -809,7 +808,7 @@
             <span class="tooltip" style="text-align: center;">Harpa<br>Cristã</span>
         </a>
         
-        <a href="Cantor.html" title="Hinos Clássicos Batistas">
+        <a href="cantor.html" title="Hinos Clássicos Batistas">
             <i class="fas fa-microphone-alt"></i>
             <span class="tooltip">Cantor<br>Cristão</span>
         </a>
@@ -1102,7 +1101,7 @@
                     while (index < versiculos.length) {
                         const html = `<div class="versiculo">${versiculos[index]}</div>`;
                         const altura = this.calcularAltura(html);
-                        if (altEsq + altura <= this.alturaMax) {
+                        if (altEsq + altura <= this.alturaMax || colEsq.length === 0) {
                             colEsq.push(versiculos[index]);
                             altEsq += altura;
                             index++;
@@ -1111,7 +1110,7 @@
                     while (index < versiculos.length) {
                         const html = `<div class="versiculo">${versiculos[index]}</div>`;
                         const altura = this.calcularAltura(html);
-                        if (altDir + altura <= this.alturaMax) {
+                        if (altDir + altura <= this.alturaMax || colDir.length === 0) {
                             colDir.push(versiculos[index]);
                             altDir += altura;
                             index++;
@@ -1371,6 +1370,9 @@
             getPaginaAtual() {
                 return this.flipbook ? this.flipbook.turn('page') : 1;
             }
+            getTotalPaginas() {
+                return this.flipbook ? this.flipbook.turn('pages') : 1;
+            }
         }
 
         // ======================== CARREGAMENTO DE LIVRO EXTERNO ========================
@@ -1457,22 +1459,24 @@
             }
         }
 
+        function stripTags(s) { return String(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); }
+        function normTexto(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
         function buscarNoLivroAtual(termo) {
             if (!dadosAtuais) return [];
             const resultados = [];
-            const termoLower = termo.toLowerCase();
+            const termoLower = normTexto(termo);
 
             const refMatch = termo.match(/^(\d*\s*[a-záàâãéèêíïóôõöúçñ]+)\s+(\d+):(\d+)$/i);
             if (refMatch) {
                 const livroRef = refMatch[1].toLowerCase().trim();
                 const capRef = refMatch[2];
                 const versRef = parseInt(refMatch[3]);
-                if (livroRef === nomeLivroAtual.toLowerCase()) {
+                if (normTexto(livroRef) === normTexto(nomeLivroAtual)) {
                     if (dadosAtuais[capRef] && dadosAtuais[capRef][versRef - 1]) {
                         resultados.push({
                             cap: capRef,
                             vers: versRef,
-                            texto: dadosAtuais[capRef][versRef - 1].substring(0, 120) + (dadosAtuais[capRef][versRef - 1]
+                            texto: stripTags(dadosAtuais[capRef][versRef - 1]).substring(0, 120) + (dadosAtuais[capRef][versRef - 1]
                                 .length > 120 ? '…' : '')
                         });
                     }
@@ -1482,7 +1486,7 @@
                     if (dadosAtuais.hasOwnProperty(cap) && Array.isArray(dadosAtuais[cap])) {
                         for (let idx = 0; idx < dadosAtuais[cap].length; idx++) {
                             const texto = dadosAtuais[cap][idx];
-                            if (texto && texto.toLowerCase().includes(termoLower)) {
+                            if (texto && normTexto(stripTags(texto)).includes(termoLower)) {
                                 resultados.push({ cap, vers: idx + 1, texto: texto.substring(0, 120) + (texto.length >
                                         120 ? '…' : '') });
                             }
@@ -1603,8 +1607,8 @@
                 if (e.key === 'Escape') {
                     toggleMenuLivros(false);
                 }
-                // Previne múltiplos disparos das setas
-                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                // Previne múltiplos disparos das setas (sem bloquear campos de texto)
+                if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !$(e.target).is('input, textarea, select')) {
                     e.preventDefault();
                 }
             });
@@ -1669,7 +1673,7 @@
 
             $('#page-input').on('change', function() {
                 let pagina = parseInt($(this).val());
-                const total = parseInt($('#total-paginas').text());
+                const total = (flipbookManager ? flipbookManager.getTotalPaginas() : parseInt($('#pagina-total-slider').text())) || 1;
                 if (isNaN(pagina)) pagina = 1;
                 if (pagina < 1) pagina = 1;
                 if (pagina > total) pagina = total;
@@ -1718,5 +1722,6 @@
             initAd();
         });
     </script>
+<script src="service-worker.js" defer></script>
 </body>
 </html>

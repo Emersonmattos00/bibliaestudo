@@ -360,7 +360,7 @@ body:has(#leitor:not(.oculto)) .navbar {
     width: 480px;
     height: 600px;
     background: linear-gradient(135deg, #8b4513, #4a2c1a);
-    background-image: url('assets/capa/capabiblica.webp');
+    background-image: url('assets/capa/biblesagrada.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -509,7 +509,7 @@ body:has(#leitor:not(.oculto)) .navbar {
 /* Contracapa - CORRIGIDO */
 .ej-book .hard.bible-cover-back {
     background: linear-gradient(135deg, #4a2c1a, #2c1810);
-    background-image: url('assets/capa/capabiblica.webp');
+    background-image: url('assets/capa/biblesagrada.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -2392,7 +2392,7 @@ main, .main-content, .page-content, .container {
         .hard {
             width: 480px;
             height: 600px;
-            background-image: url('assets/capa/capabiblica.webp')!important;
+            background-image: url('assets/capa/biblesagrada.webp')!important;
             background-repeat: no-repeat !important;
             background-size: cover !important;
             color: white;
@@ -3001,7 +3001,7 @@ main, .main-content, .page-content, .container {
 /* Capa personalizada do dicionário - CORRIGIDO */
 .hard.dictionary-cover {
     background: linear-gradient(135deg, #8b4513, #4a2c1a);
-    background-image: url('assets/capa/capabiblica.webp');
+    background-image: url('assets/capa/biblesagrada.webp');
     background-size: cover;
     background-blend-mode: overlay;
 }

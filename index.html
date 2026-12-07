@@ -62,7 +62,7 @@
   <link rel="canonical" href="https://bibliaestudo.vercel.app" />
   
   <!-- ===== PRELOAD RECURSOS CRÍTICOS ===== -->
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" as="style" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" />
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7190208592008203"
      crossorigin="anonymous"></script>
@@ -86,7 +86,7 @@
 
   <!-- ===== ESTILOS GLOBAIS OTIMIZADOS ===== -->
   <link rel="stylesheet" href="./style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <style>
     /* ============================================
@@ -625,6 +625,13 @@
     <span id="toastMessage">Mensagem</span>
   </div>
 
+  <!-- ===== CONTADOR DE VISUALIZAÇÕES ===== -->
+  <div class="view-counter" id="viewCounter" role="status" aria-live="polite" title="Leituras neste dispositivo">
+    <i class="fas fa-eye" aria-hidden="true"></i>
+    <span class="count-number" id="viewCount">0</span>
+    <span class="count-label">leituras neste dispositivo</span>
+  </div>
+
   <!-- ============================================ -->
   <!-- ===== ANÚNCIO - 4 ÍCONES DE REDES SOCIAIS ===== -->
   <!-- ============================================ -->
@@ -717,7 +724,7 @@
 
     function gerarCard(recurso) {
       const classeCapa = `card-capa-modulo ${recurso.id}`;
-      const cardsComImagem = ['completa','biblia', 'comentada', 'apologetica', 'enciclopedia', 'harpa', 'cantor', 'cristologia'];
+      const cardsComImagem = ['completa','biblia','original', 'comentada', 'apologetica', 'enciclopedia', 'harpa', 'cantor', 'cristologia'];
       const temImagem = cardsComImagem.includes(recurso.id);
       let conteudoCapa = '';
       if (!temImagem) { const icone = recurso.icone || "fa-book"; conteudoCapa = `<i class="fas ${icone}" aria-hidden="true"></i>`; }
@@ -818,5 +825,6 @@
 
     window.abrirRecurso = abrirRecurso; window.scrollEstante = scrollEstante; window.toggleEstante = toggleEstante; window.mostrarToast = mostrarToast; window.appState = appState; window.resourceManager = resourceManager;
   </script>
+<script src="service-worker.js" defer></script>
 </body>
 </html>

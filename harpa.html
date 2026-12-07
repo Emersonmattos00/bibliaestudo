@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <meta name="google-adsense-account" content="ca-pub-7190208592008203">
     <title>Harpa Cristã - Hinário Evangélico | Flipbook Digital</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="jquery-ui.css">
 
@@ -1069,6 +1069,8 @@
             });
 
             $(document).keydown(e => {
+                // Não intercepta teclas digitadas em campos de texto
+                if ($(e.target).is('input, textarea, select')) return;
                 if (e.key === 'ArrowLeft') {
                     e.preventDefault();
                     if (! $('#scroll-left').hasClass('hidden')) flipbook?.turn('previous');
@@ -1081,5 +1083,6 @@
         });
     </script>
 
+<script src="service-worker.js" defer></script>
 </body>
 </html>
